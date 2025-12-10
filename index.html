@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="container"></div>
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18/umd/react.development.js"
+    ></script>
+
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+    ></script>
+
+    <script
+      crossorigin
+      src="https://unpkg.com/@babel/standalone/babel.min.js"
+    ></script>
+
+    <script type="text/babel">
+      const container = document.querySelector("#container");
+
+      const Form = (props) => {
+        return <form>{props.children}</form>;
+      };
+
+      const Title = () => {
+        return <h1>login</h1>;
+      };
+
+      const Input = (props) => {
+        return <input type={props.type} placeholder={props.placeholder} />;
+      };
+
+      const Button = () => {
+        return <button>login</button>;
+      };
+
+      const App = () => {
+        return (
+          <>
+            <Form>
+              <Title />
+              <Input type="text" placeholder="username" />
+              <Input type="password" placeholder="password" />
+              <Button />
+            </Form>
+          </>
+        );
+      };
+
+      const root = ReactDOM.createRoot(container);
+      root.render(<App />);
+    </script>
+  </body>
+</html>
